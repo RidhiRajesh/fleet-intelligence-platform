@@ -1,0 +1,116 @@
+/* ============================================================================
+ * Fleet Operations Control Room — Design Tokens
+ * Centralised CSS custom properties for colour, typography, spacing, layout,
+ * borders, radii, elevation, and motion.
+ * ============================================================================ */
+
+:root {
+  /* ---- Brand & Primary Surfaces ---- */
+  --color-navy-950: #09131f;
+  --color-navy-900: #0e1c2e; /* Primary sidebar background */
+  --color-navy-800: #162940; /* Hover / elevated sidebar surface */
+  --color-navy-700: #203854; /* Subtle sidebar divider / border */
+  --color-navy-300: #93a7be; /* Muted nav text */
+  --color-navy-100: #dce4ee; /* Active / bright nav text */
+
+  /* ---- Warm Neutral Content Surfaces ---- */
+  --color-canvas: #f4f3ef;       /* Warm off-white main workspace background */
+  --color-surface: #ffffff;      /* Primary panel surface */
+  --color-surface-subtle: #faf9f6; /* Recessed header/empty-state surface */
+  --color-surface-hover: #f0eee8;
+
+  /* ---- Borders & Dividers ---- */
+  --color-border-subtle: #e5e3dc;
+  --color-border-default: #d4d1c8;
+  --color-border-strong: #b9b5aa;
+
+  /* ---- Typography Colours ---- */
+  --color-text-primary: #14202e;
+  --color-text-secondary: #475569;
+  --color-text-muted: #647181;
+  --color-text-inverse: #f8fafc;
+
+  /* ---- Restrained Teal Accent ---- */
+  --color-teal-700: #0d5c56;
+  --color-teal-600: #0f766e; /* Primary action / active indicator */
+  --color-teal-500: #149086;
+  --color-teal-400: #2ea89d; /* Sidebar active accent on dark navy */
+  --color-teal-100: #d9eeec;
+  --color-teal-50: #edf6f5;
+
+  /* ---- Semantic Operational Status Colours ---- */
+  --color-warning-text: #92400e;
+  --color-warning-border: #d97706;
+  --color-warning-bg: #fef7e6;
+
+  --color-error-text: #8c2626;
+  --color-error-border: #b93838;
+  --color-error-bg: #fbf0f0;
+
+  --color-neutral-status-text: #475569;
+  --color-neutral-status-bg: #efede8;
+
+  /* ---- Typography ---- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-md: 1rem;        /* 16px */
+  --text-lg: 1.125rem;    /* 18px */
+  --text-xl: 1.375rem;    /* 22px */
+  --text-2xl: 1.625rem;   /* 26px */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --leading-tight: 1.25;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+
+  --tracking-tight: -0.015em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.04em;
+  --tracking-wider: 0.07em;
+
+  /* ---- Spacing Scale (4px base grid) ---- */
+  --space-1: 0.25rem;  /* 4px */
+  --space-2: 0.5rem;   /* 8px */
+  --space-3: 0.75rem;  /* 12px */
+  --space-4: 1rem;     /* 16px */
+  --space-5: 1.25rem;  /* 20px */
+  --space-6: 1.5rem;   /* 24px */
+  --space-8: 2rem;     /* 32px */
+  --space-10: 2.5rem;  /* 40px */
+  --space-12: 3rem;    /* 48px */
+
+  /* ---- Radii (Crisp, restrained operational feel) ---- */
+  --radius-none: 0px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+
+  /* ---- Elevation (Restrained) ---- */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgba(14, 28, 46, 0.04);
+  --shadow-sm: 0 1px 3px rgba(14, 28, 46, 0.06), 0 1px 2px rgba(14, 28, 46, 0.03);
+  --shadow-drawer: 4px 0 16px rgba(9, 19, 31, 0.24);
+
+  /* ---- Layout Dimensions ---- */
+  --sidebar-width: 244px;
+  --header-height: 52px;
+  --content-max-width: 1360px;
+
+  /* ---- Z-Index Layers ---- */
+  --z-base: 1;
+  --z-header: 20;
+  --z-backdrop: 40;
+  --z-sidebar: 50;
+
+  /* ---- Transitions (Functional only) ---- */
+  --transition-fast: 120ms ease;
+  --transition-base: 180ms ease;
+}
