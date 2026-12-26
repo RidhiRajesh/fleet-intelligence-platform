@@ -1,0 +1,426 @@
+/* ============================================================================
+ * Fleet Operations Control Room — Live Tracking Styles
+ * Built strictly from centralised design tokens in tokens.css.
+ * ============================================================================ */
+
+/* ---- Simulator Control Strip (MANAGER only) ---- */
+.simulator-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-left: 3px solid var(--color-navy-700);
+  border-radius: var(--radius-md);
+  flex-wrap: wrap;
+}
+
+.simulator-bar--running {
+  border-left-color: var(--color-teal-600);
+}
+
+.simulator-bar--disabled {
+  border-left-color: var(--color-warning-border);
+}
+
+.simulator-bar__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.simulator-bar__title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.simulator-bar__meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+}
+
+.simulator-bar__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.simulator-bar__error {
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-error-text);
+  background-color: var(--color-error-bg);
+  border: 1px solid var(--color-error-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+.simulator-bar__notice {
+  width: 100%;
+  font-size: var(--text-xs);
+  color: var(--color-warning-text);
+  background-color: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+}
+
+/* ---- Main Split Layout: Vehicle List + Map ---- */
+.tracking-layout {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: stretch;
+}
+
+/* ---- Synchronized Vehicle List Panel ---- */
+.tracking-list-panel {
+  max-height: 600px;
+  overflow: hidden;
+}
+
+.tracking-list-panel__body {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.tracking-vehicle-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.tracking-vehicle-item {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+  border-left: 3px solid transparent;
+  background-color: var(--color-surface);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.tracking-vehicle-item:last-child {
+  border-bottom: none;
+}
+
+.tracking-vehicle-item:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+.tracking-vehicle-item--selected {
+  background-color: var(--color-teal-50);
+  border-left-color: var(--color-teal-600);
+}
+
+.tracking-vehicle-item--selected:hover {
+  background-color: var(--color-teal-50);
+}
+
+.tracking-vehicle-item__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tracking-vehicle-item__reg {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.tracking-vehicle-item__badges {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+}
+
+.tracking-vehicle-item__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+}
+
+.tracking-vehicle-item__metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.tracking-vehicle-item__metric-label {
+  font-size: 10px;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.tracking-vehicle-item__metric-value {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+}
+
+.tracking-vehicle-item__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.tracking-empty-inline {
+  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+/* ---- Map Panel ---- */
+.tracking-map-panel {
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.tracking-map-panel__meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  flex-wrap: wrap;
+}
+
+.tracking-map-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  background-color: var(--color-surface-subtle);
+}
+
+.tracking-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-base);
+}
+
+.tracking-map-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-6);
+  text-align: center;
+  background-color: rgba(250, 249, 246, 0.88);
+  pointer-events: none;
+}
+
+.tracking-map-overlay__title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.tracking-map-overlay__text {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  max-width: 42ch;
+}
+
+/* ---- Selected Vehicle Telemetry Strip ---- */
+.tracking-detail-bar {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.tracking-detail-bar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.tracking-detail-bar__title-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.tracking-detail-bar__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.tracking-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.tracking-detail-bar__trail-note {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.tracking-detail-bar__trail-error {
+  font-size: var(--text-xs);
+  color: var(--color-error-text);
+}
+
+/* ---- Custom Leaflet Markers ---- */
+.tracking-marker-icon {
+  background: transparent;
+  border: none;
+}
+
+.tracking-marker {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--color-navy-900);
+  border: 2px solid var(--color-text-inverse);
+  box-shadow: 0 2px 6px rgba(9, 19, 31, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.tracking-marker__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-teal-400);
+}
+
+.tracking-marker--stale {
+  background-color: var(--color-warning-border);
+}
+
+.tracking-marker--stale .tracking-marker__dot {
+  background-color: var(--color-warning-bg);
+}
+
+.tracking-marker--selected {
+  background-color: var(--color-teal-600);
+  border-color: var(--color-navy-950);
+  transform: scale(1.22);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.28), 0 2px 8px rgba(9, 19, 31, 0.4);
+}
+
+.tracking-marker--selected .tracking-marker__dot {
+  background-color: var(--color-text-inverse);
+}
+
+/* ---- Leaflet Popup Styling ---- */
+.tracking-popup {
+  font-family: var(--font-sans);
+  min-width: 190px;
+  color: var(--color-text-primary);
+}
+
+.tracking-popup__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.tracking-popup__reg {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tracking-popup__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: 1.6;
+}
+
+.tracking-popup__label {
+  color: var(--color-text-muted);
+}
+
+.tracking-popup__value {
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+  text-align: right;
+}
+
+.tracking-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+/* ---- Responsive Breakpoints ---- */
+@media (max-width: 1120px) {
+  .tracking-detail-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .tracking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-list-panel {
+    max-height: 300px;
+  }
+
+  .tracking-map-wrap {
+    height: 440px;
+  }
+}
+
+@media (max-width: 560px) {
+  .tracking-detail-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tracking-map-wrap {
+    height: 360px;
+  }
+
+  .simulator-bar {
+    padding: var(--space-3) var(--space-4);
+  }
+}

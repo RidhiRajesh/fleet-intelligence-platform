@@ -1,14 +1,54 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { LogOut, Menu } from 'lucide-react';
+import { useCallback, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Bell, LogOut, Menu } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.jsx';
-import { ApiError } from '../../services/api.js';
+import { ApiError, apiRequest } from '../../services/api.js';
+
+const UNREAD_POLL_INTERVAL_MS = 15000;
+const ALERTS_UPDATED_EVENT = 'fleet:alerts-updated';
 
 export function TopHeader({ currentItem, isMenuOpen, onMenuToggle }) {
   const { user, role, logout } = useAuth();
   const navigate = useNavigate();
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [logoutError, setLogoutError] = useState('');
+  const [unreadAlerts, setUnreadAlerts] = useState(0);
+
+  const loadUnreadCount = useCallback(async () => {
+    if (!user) return;
+    try {
+      const data = await apiRequest('/api/alerts/unread-count');
+      if (typeof data?.unreadCount === 'number') {
+        setUnreadAlerts(data.unreadCount);
+      }
+    } catch {
+      // Non-fatal: keep last known badge count on transient errors.
+    }
+  }, [user]);
+
+  useEffect(() => {
+    if (!user) {
+      setUnreadAlerts(0);
+      return undefined;
+    }
+
+    loadUnreadCount();
+
+    const intervalId = window.setInterval(loadUnreadCount, UNREAD_POLL_INTERVAL_MS);
+    const handleAlertsUpdated = (event) => {
+      if (typeof event?.detail?.unreadCount === 'number') {
+        setUnreadAlerts(event.detail.unreadCount);
+      } else {
+        loadUnreadCount();
+      }
+    };
+    window.addEventListener(ALERTS_UPDATED_EVENT, handleAlertsUpdated);
+
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener(ALERTS_UPDATED_EVENT, handleAlertsUpdated);
+    };
+  }, [user, loadUnreadCount]);
 
   const handleLogout = async () => {
     setLogoutError('');
@@ -52,6 +92,21 @@ export function TopHeader({ currentItem, isMenuOpen, onMenuToggle }) {
           <span className="top-header__error" role="alert">
             {logoutError}
           </span>
+        )}
+        {user && (
+          <Link
+            to="/alerts"
+            className="top-header__alerts-btn"
+            aria-label={unreadAlerts > 0 ? `Alerts (${unreadAlerts} unread)` : 'Alerts'}
+            title={unreadAlerts > 0 ? `${unreadAlerts} unread alert${unreadAlerts === 1 ? '' : 's'}` : 'Alerts'}
+          >
+            <Bell size={16} strokeWidth={1.75} aria-hidden="true" />
+            {unreadAlerts > 0 && (
+              <span className="top-header__alerts-badge" aria-hidden="true">
+                {unreadAlerts > 99 ? '99+' : unreadAlerts}
+              </span>
+            )}
+          </Link>
         )}
         {user && (
           <div className="top-header__user">

@@ -119,3 +119,46 @@ export async function logoutRequest() {
   }
   return apiRequest('/api/auth/logout', { method: 'POST' });
 }
+
+export async function downloadCsvFile(path, fallbackFilename) {
+  let response;
+  try {
+    response = await fetch(path, {
+      method: 'GET',
+      credentials: 'include',
+    });
+  } catch {
+    throw new ApiError('Unable to reach the server. Please check your connection and try again.', {
+      status: 0,
+      isNetworkError: true,
+    });
+  }
+
+  if (!response.ok) {
+    const data = await parseJsonSafely(response);
+    const fallbackMessage =
+      response.status === 401
+        ? 'Authentication required.'
+        : response.status === 403
+          ? 'You do not have permission to export this report.'
+          : 'Unable to export CSV. Please try again.';
+    throw new ApiError(data?.error || fallbackMessage, {
+      status: response.status,
+      body: data,
+    });
+  }
+
+  const disposition = response.headers.get('content-disposition') || '';
+  const match = disposition.match(/filename="([^"]+)"/i);
+  const filename = match?.[1] || fallbackFilename;
+
+  const blob = await response.blob();
+  const url = window.URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.URL.revokeObjectURL(url);
+}

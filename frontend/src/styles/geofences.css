@@ -1,0 +1,161 @@
+/* ============================================================================
+ * Fleet Operations Control Room — Geofences & Events Styles
+ * Built strictly from centralised design tokens in tokens.css.
+ * ============================================================================ */
+
+.geofences-top-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+  margin-bottom: var(--space-5);
+}
+
+.geofences-map-panel {
+  overflow: hidden;
+}
+
+.geofences-map-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background-color: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.geofences-map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: var(--z-base);
+}
+
+.geofences-map-canvas--picking {
+  cursor: crosshair;
+}
+
+.geofences-map-hint {
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.geofences-form {
+  padding: var(--space-4) var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+  background-color: var(--color-surface);
+}
+
+.geofences-form__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.geofences-form__title {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+.geofences-form__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.geofences-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.geofences-form__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-label);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.geofences-form__input {
+  width: 100%;
+  height: 34px;
+  padding: 0 var(--space-3);
+  font-size: var(--text-input);
+  color: var(--color-text-primary);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.geofences-form__input:focus {
+  outline: none;
+  border-color: var(--color-teal-600);
+}
+
+.geofences-form__error {
+  font-size: var(--text-xs);
+  color: var(--color-error-text);
+}
+
+.geofences-form__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.geofences-row--selected {
+  background-color: var(--color-teal-50);
+}
+
+.geofences-row--selected:hover {
+  background-color: var(--color-teal-50);
+}
+
+.geofences-actions-cell {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  flex-wrap: nowrap;
+}
+
+.geofence-event-badge--enter {
+  color: var(--color-teal-700);
+  background-color: var(--color-teal-50);
+  border: 1px solid var(--color-teal-100);
+}
+
+.geofence-event-badge--exit {
+  color: var(--color-warning-text);
+  background-color: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+}
+
+@media (max-width: 1120px) {
+  .geofences-top-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .geofences-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .geofences-map-wrap {
+    height: 300px;
+  }
+}

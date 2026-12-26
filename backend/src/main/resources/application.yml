@@ -33,6 +33,11 @@ spring:
 app:
   session:
     cookie-secure: ${SESSION_COOKIE_SECURE:false}
+  simulator:
+    enabled: ${GPS_SIMULATOR_ENABLED:false}
+    interval-ms: ${GPS_SIMULATOR_INTERVAL_MS:5000}
+    base-latitude: ${GPS_SIMULATOR_BASE_LAT:0.0}
+    base-longitude: ${GPS_SIMULATOR_BASE_LNG:0.0}
   bootstrap:
     manager:
       email: ${INITIAL_MANAGER_EMAIL:}

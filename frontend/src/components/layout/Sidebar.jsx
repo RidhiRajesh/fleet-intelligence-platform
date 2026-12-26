@@ -77,7 +77,7 @@ export function Sidebar({ isOpen, onClose }) {
 
         <div className="sidebar__footer">
           <span className="sidebar__footer-label">Platform Stage</span>
-          <span className="sidebar__footer-value mono">Phase 2 · Auth Enabled</span>
+          <span className="sidebar__footer-value mono">Control Room · Operational</span>
         </div>
       </aside>
     </>
