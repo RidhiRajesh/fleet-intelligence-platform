@@ -19,6 +19,8 @@ RUN npm run build
 # Stage 2: Serve the React application using Nginx
 FROM nginx:1.27-alpine
 
+LABEL org.opencontainers.image.source="https://github.com/RidhiRajesh/fleet-intelligence-platform"
+
 # Replace default Nginx configuration
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 

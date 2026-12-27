@@ -15,6 +15,8 @@ RUN mvn clean package -DskipTests -B
 # Stage 2: Run the application
 FROM eclipse-temurin:21-jre
 
+LABEL org.opencontainers.image.source="https://github.com/RidhiRajesh/fleet-intelligence-platform"
+
 WORKDIR /app
 
 # Create a non-root user
