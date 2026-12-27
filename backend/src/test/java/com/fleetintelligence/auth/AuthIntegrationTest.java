@@ -279,6 +279,56 @@ class AuthIntegrationTest {
                 "/api/test-auth/manager", "/api/test-auth/driver");
     }
 
+    @Test
+    void browserStartupAndReLoginMaintainSingleAuthenticatedSession() throws Exception {
+        BrowserSessionClient client = newClient();
+
+        // 1. Browser startup: fetch CSRF token, then check /api/auth/me unauthenticated
+        assertThat(client.get("/api/auth/csrf").statusCode()).isEqualTo(204);
+        String initialCsrf = client.cookieValue("XSRF-TOKEN");
+        assertThat(initialCsrf).isNotBlank();
+
+        HttpResponse<String> unauthMe = client.get("/api/auth/me");
+        assertThat(unauthMe.statusCode()).isEqualTo(401);
+        assertThat(client.cookieValue("FLEET_SESSION")).isNull();
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM SPRING_SESSION", Integer.class))
+                .isZero();
+
+        // 2. Login with valid credentials + CSRF token
+        HttpResponse<String> loginRes = client.postJson(
+                "/api/auth/login",
+                Map.of("email", MANAGER_EMAIL, "password", MANAGER_PASSWORD),
+                initialCsrf
+        );
+        assertThat(loginRes.statusCode()).isEqualTo(200);
+        String firstSessionCookie = client.cookieValue("FLEET_SESSION");
+        assertThat(firstSessionCookie).isNotBlank();
+
+        // 3. Refresh CSRF token and verify /api/auth/me returns 200 with persisted session
+        assertThat(client.get("/api/auth/csrf").statusCode()).isEqualTo(204);
+        String refreshedCsrf = client.cookieValue("XSRF-TOKEN");
+        assertThat(refreshedCsrf).isNotBlank().isNotEqualTo(initialCsrf);
+
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM SPRING_SESSION", Integer.class))
+                .isEqualTo(1);
+        HttpResponse<String> meRes = client.get("/api/auth/me");
+        assertThat(meRes.statusCode()).isEqualTo(200);
+        assertThat(OBJECT_MAPPER.readTree(meRes.body()).get("email").asText()).isEqualTo(MANAGER_EMAIL);
+
+        // 4. Re-login while carrying an existing session cookie replaces it with a fresh single session
+        HttpResponse<String> reLoginRes = client.postJson(
+                "/api/auth/login",
+                Map.of("email", MANAGER_EMAIL, "password", MANAGER_PASSWORD),
+                refreshedCsrf
+        );
+        assertThat(reLoginRes.statusCode()).isEqualTo(200);
+        String secondSessionCookie = client.cookieValue("FLEET_SESSION");
+        assertThat(secondSessionCookie).isNotBlank().isNotEqualTo(firstSessionCookie);
+        assertThat(jdbcTemplate.queryForObject("SELECT COUNT(*) FROM SPRING_SESSION", Integer.class))
+                .isEqualTo(1);
+        assertThat(client.get("/api/auth/me").statusCode()).isEqualTo(200);
+    }
+
     private void assertRoleAccess(
             String email,
             String password,
